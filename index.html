@@ -1,36 +1,419 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Advanced Scientific Calculator</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7d111c">
+  <meta name="description" content="A responsive red 3D scientific calculator with graphing, memory, history, and precision controls.">
+
+  <title>Calculus — Red 3D Scientific Calculator</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="container">
-    <div class="calculator">
-      <div class="display" id="display">0</div>
-      <div class="buttons" id="buttons"></div>
-    </div>
+  <div class="app-shell">
 
-    <aside class="sidebar">
-      <section class="history">
-        <h2>Calculation History</h2>
-        <ul id="historyList"></ul>
-        <button id="clearHistoryBtn">Clear History</button>
-      </section>
+    <!-- Header -->
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Calculus home">
+        <span class="brand-mark">∑</span>
 
-      <section class="timer">
-        <h2>Stopwatch Timer</h2>
-        <div id="timerDisplay">00:00:00</div>
-        <div class="timer-buttons">
-          <button id="startStopBtn">Start</button>
-          <button id="resetBtn">Reset</button>
+        <span>
+          calculus<span class="brand-dot">.</span>
+          <small>PRECISION STUDIO</small>
+        </span>
+      </a>
+
+      <div class="top-actions">
+        <span class="status-pill">
+          <i></i>
+          ALL SYSTEMS READY
+        </span>
+
+        <button
+          class="icon-btn"
+          id="themeBtn"
+          type="button"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          ☼
+        </button>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Intro -->
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR THINKING, QUANTIFIED</p>
+
+          <h1>
+            More than a <span>calculator.</span>
+          </h1>
+
+          <p class="intro-copy">
+            A precise workspace for everyday math, complex expressions
+            and curious minds.
+          </p>
+        </div>
+
+        <div class="intro-meta">
+          <span>ENGINE <b>01.8</b></span>
+          <span>PRECISION <b>12 DIGITS</b></span>
         </div>
       </section>
-    </aside>
+
+      <!-- Main three-column workspace -->
+      <div class="workspace">
+
+        <!-- Calculator -->
+        <section
+          class="calculator panel"
+          aria-label="Scientific calculator"
+        >
+
+          <div class="calc-topline">
+            <div class="mode-tabs">
+              <button
+                class="mode-tab active"
+                type="button"
+                data-mode="scientific"
+              >
+                Scientific
+              </button>
+
+              <button
+                class="mode-tab"
+                type="button"
+                data-mode="standard"
+              >
+                Standard
+              </button>
+            </div>
+
+            <div class="angle-switch">
+              <button
+                id="angleBtn"
+                type="button"
+                title="Toggle degrees and radians"
+              >
+                DEG
+              </button>
+
+              <span>ANGLE</span>
+            </div>
+          </div>
+
+          <!-- Display -->
+          <div class="display-wrap">
+            <div class="display-tools">
+              <span id="memoryIndicator">MEMORY EMPTY</span>
+              <span id="expressionStatus">READY</span>
+            </div>
+
+            <div
+              class="expression"
+              id="expression"
+              aria-live="polite"
+            ></div>
+
+            <div
+              class="main-display"
+              id="display"
+              aria-live="polite"
+            >
+              0
+            </div>
+
+            <div class="display-footer">
+              <span id="resultHint">Enter an expression</span>
+
+              <button
+                id="copyBtn"
+                class="copy-btn"
+                type="button"
+                title="Copy result"
+              >
+                COPY ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Memory controls -->
+          <div class="memory-row">
+            <button type="button" data-action="mc">MC</button>
+            <button type="button" data-action="mr">MR</button>
+            <button type="button" data-action="mplus">M+</button>
+            <button type="button" data-action="mminus">M−</button>
+            <button type="button" data-action="ms">MS</button>
+            <button type="button" data-action="ans">ANS</button>
+          </div>
+
+          <!-- Calculator keypad -->
+          <div class="keypad" id="keypad">
+
+            <button class="key utility" type="button" data-value="(">(</button>
+            <button class="key utility" type="button" data-value=")">)</button>
+            <button class="key utility" type="button" data-value="%">%</button>
+            <button class="key danger" type="button" data-action="clear">AC</button>
+            <button class="key danger" type="button" data-action="backspace">⌫</button>
+
+            <button class="key function scientific-key" type="button" data-value="sin(">sin</button>
+            <button class="key function scientific-key" type="button" data-value="cos(">cos</button>
+            <button class="key function scientific-key" type="button" data-value="tan(">tan</button>
+            <button class="key function scientific-key" type="button" data-value="sqrt(">√</button>
+            <button class="key operator" type="button" data-value="÷">÷</button>
+
+            <button class="key function scientific-key" type="button" data-value="asin(">sin⁻¹</button>
+            <button class="key function scientific-key" type="button" data-value="acos(">cos⁻¹</button>
+            <button class="key function scientific-key" type="button" data-value="atan(">tan⁻¹</button>
+            <button class="key function scientific-key" type="button" data-value="^2">x²</button>
+            <button class="key operator" type="button" data-value="×">×</button>
+
+            <button class="key number" type="button" data-value="7">7</button>
+            <button class="key number" type="button" data-value="8">8</button>
+            <button class="key number" type="button" data-value="9">9</button>
+            <button class="key function scientific-key" type="button" data-value="^">xʸ</button>
+            <button class="key operator" type="button" data-value="−">−</button>
+
+            <button class="key number" type="button" data-value="4">4</button>
+            <button class="key number" type="button" data-value="5">5</button>
+            <button class="key number" type="button" data-value="6">6</button>
+            <button class="key function scientific-key" type="button" data-value="!">n!</button>
+            <button class="key operator" type="button" data-value="+">+</button>
+
+            <button class="key number" type="button" data-value="1">1</button>
+            <button class="key number" type="button" data-value="2">2</button>
+            <button class="key number" type="button" data-value="3">3</button>
+            <button class="key function scientific-key" type="button" data-value="log(">log</button>
+            <button class="key function scientific-key" type="button" data-value="ln(">ln</button>
+
+            <button class="key number zero" type="button" data-value="0">0</button>
+            <button class="key number" type="button" data-value=".">.</button>
+            <button class="key function scientific-key" type="button" data-value="π">π</button>
+            <button class="key function scientific-key" type="button" data-value="e">e</button>
+            <button class="key equals" type="button" data-action="equals">=</button>
+
+          </div>
+
+          <div class="calc-bottom">
+            <span><kbd>ENTER</kbd> calculate</span>
+            <span><kbd>ESC</kbd> clear</span>
+            <span>LOCAL &amp; PRIVATE</span>
+          </div>
+
+        </section>
+
+        <!-- History and tools -->
+        <aside class="side-column">
+
+          <!-- History -->
+          <section class="panel history-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">YOUR WORK</p>
+                <h2>
+                  History
+                  <span id="historyCount">0</span>
+                </h2>
+              </div>
+
+              <button
+                class="text-btn"
+                id="clearHistory"
+                type="button"
+              >
+                CLEAR ALL
+              </button>
+            </div>
+
+            <div id="historyList" class="history-list">
+              <div class="empty-state">
+                <span>↗</span>
+                <b>No calculations yet</b>
+                <small>Your recent work will appear here.</small>
+              </div>
+            </div>
+          </section>
+
+          <!-- Stopwatch -->
+          <section class="panel tools-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">FOCUS TOOLS</p>
+                <h2>Stopwatch</h2>
+              </div>
+
+              <span class="tool-icon">◷</span>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">
+              00:00<span>.00</span>
+            </div>
+
+            <div class="timer-controls">
+              <button
+                id="timerStart"
+                class="primary-small"
+                type="button"
+              >
+                START
+              </button>
+
+              <button
+                id="timerLap"
+                type="button"
+                disabled
+              >
+                LAP
+              </button>
+
+              <button
+                id="timerReset"
+                type="button"
+              >
+                RESET
+              </button>
+            </div>
+
+            <div id="lapList" class="lap-list"></div>
+          </section>
+
+          <!-- Quick tip -->
+          <section class="tip-card">
+            <span class="tip-icon">✳</span>
+
+            <div>
+              <b>Quick tip</b>
+
+              <p>
+                Use your keyboard to type naturally.
+                Press <kbd>Enter</kbd> to evaluate and
+                <kbd>↑</kbd> to recall your last expression.
+              </p>
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- Function plotter: moved inside workspace -->
+        <section class="panel graph-panel" id="graphPanel">
+
+          <div class="panel-heading graph-heading">
+            <div>
+              <p class="eyebrow">VISUAL EXPLORATION</p>
+              <h2>Function plotter</h2>
+
+              <p class="section-subtitle">
+                Explore how a function behaves across a range of values.
+              </p>
+            </div>
+
+            <span class="graph-tag">LIVE PLOT</span>
+          </div>
+
+          <!-- Graph controls -->
+          <form id="graphForm" class="graph-controls">
+
+            <label>
+              f(x)
+              <input
+                id="graphExpression"
+                type="text"
+                value="sin(x)"
+                autocomplete="off"
+                spellcheck="false"
+              >
+            </label>
+
+            <label>
+              MIN
+              <input
+                id="graphMin"
+                type="number"
+                value="-10"
+                step="any"
+              >
+            </label>
+
+            <label>
+              MAX
+              <input
+                id="graphMax"
+                type="number"
+                value="10"
+                step="any"
+              >
+            </label>
+
+            <button
+              class="plot-btn"
+              type="submit"
+            >
+              PLOT FUNCTION ↗
+            </button>
+
+          </form>
+
+          <!-- Graph canvas -->
+          <div class="graph-wrap">
+            <canvas
+              id="graphCanvas"
+              aria-label="Function graph"
+            ></canvas>
+
+            <div
+              class="graph-error"
+              id="graphError"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+
+          <div class="graph-legend">
+            <span><i></i> FUNCTION</span>
+            <span>Drag-free · Auto-scaled · Responsive</span>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- Footer -->
+      <footer>
+        <span>© 2026 CALCULUS STUDIO</span>
+
+        <span>
+          BUILT FOR CLARITY. ENGINEERED FOR PRECISION.
+        </span>
+
+        <a href="#">BACK TO TOP ↑</a>
+      </footer>
+
+    </main>
   </div>
+
+  <!-- Notifications -->
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
 
   <script src="script.js"></script>
 </body>

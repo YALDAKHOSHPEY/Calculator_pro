@@ -1,215 +1,1458 @@
-/* Reset & base */
+
+/* =========================================================
+   CALCULATOR PRO — RED 3D EDITION
+   Responsive | Aligned Calculator & Graph
+========================================================= */
+
+/* ===================== ROOT ===================== */
+
+:root {
+    --bg: #090b12;
+    --surface: #15151b;
+    --surface2: #1b1b23;
+    --surface3: #292832;
+    --line: #493039;
+    --text: #edf3ff;
+    --muted: #8290a9;
+    --accent: #ff3b45;
+    --accent2: #ff7b82;
+    --blue: #8eb8ff;
+    --red: #ff7f87;
+    --shadow: 0 28px 75px #0009;
+    --radius: 22px;
+}
+
+/* ===================== RESET ===================== */
+
 * {
     box-sizing: border-box;
-  }
-  
-  body {
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #121212;
-    color: #eee;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     min-height: 100vh;
-    padding: 20px;
-  }
-  
-  .container {
+    background:
+        radial-gradient(ellipse at 50% 12%, #4b111b 0, transparent 38%),
+        #090b12;
+    color: var(--text);
+    font-family: Manrope, system-ui, sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    color: inherit;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* ===================== MAIN CONTAINER ===================== */
+
+.app-shell {
+    width: min(1500px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* ===================== TOPBAR ===================== */
+
+.topbar {
+    min-height: 88px;
     display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
-    max-width: 1000px;
-    width: 100%;
-  }
-  
-  /* Calculator */
-  .calculator {
-    background: linear-gradient(145deg, #b71c1c, #7f0000);
-    border-radius: 25px;
-    box-shadow: 0 0 30px #b71c1caa;
-    padding: 25px;
-    width: 350px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff0d;
+}
+
+.brand {
     display: flex;
-    flex-direction: column;
-  }
-  
-  .display {
-    background: #2a0000;
-    border-radius: 15px;
-    padding: 20px;
-    font-size: 2.5rem;
-    color: #ffebee;
-    text-align: right;
-    min-height: 60px;
-    overflow-x: auto;
-    font-weight: 700;
-    user-select: none;
-    margin-bottom: 25px;
-  }
-  
-  .buttons {
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.brand-mark {
+    width: 39px;
+    height: 39px;
+    border: 1px solid #ff3b4566;
+    border-radius: 12px;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 15px;
-  }
-  
-  button {
-    background: linear-gradient(145deg, #e53935, #b71c1c);
-    border: none;
-    border-radius: 15px;
-    padding: 18px 0;
-    font-size: 1.1rem;
-    color: #fff;
-    cursor: pointer;
-    box-shadow: 0 5px 10px #7f0000cc;
-    transition: all 0.25s ease;
-    user-select: none;
-  }
-  
-  button:hover {
-    background: linear-gradient(145deg, #ffeb3b, #fbc02d);
-    color: #121212;
-    box-shadow: 0 6px 15px #ffeb3bcc;
-    transform: scale(1.1);
-  }
-  
-  button:active {
-    transform: scale(0.95);
-  }
-  
-  button.equal {
-    grid-column: span 6;
-    background: linear-gradient(145deg, #ffb300, #ff6f00);
+    place-items: center;
+    color: var(--accent);
+    font-size: 26px;
+    background: #ff3b4512;
+}
+
+.brand > span:last-child {
+    line-height: 1;
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--muted);
     font-weight: 700;
-    color: #121212;
-    box-shadow: 0 5px 15px #ff6f00cc;
-  }
-  
-  button.equal:hover {
-    background: linear-gradient(145deg, #fff176, #ffca28);
-    box-shadow: 0 6px 18px #fff176cc;
-  }
-  
-  /* Sidebar */
-  .sidebar {
-    background: #1b1b1b;
+    margin-top: 6px;
+}
+
+.brand-dot {
+    color: var(--accent);
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.status-pill,
+.graph-tag {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: #a8b7cc;
+    font-weight: 800;
+}
+
+.status-pill i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    font-size: 19px;
+}
+
+/* ===================== INTRO ===================== */
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 45px 0 30px;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 800;
+    margin: 0 0 9px;
+}
+
+.intro h1 {
+    font-size: clamp(30px, 4vw, 47px);
+    letter-spacing: -2.5px;
+    line-height: 1.1;
+    margin: 0;
+    font-weight: 800;
+}
+
+.intro h1 span {
+    color: var(--accent);
+}
+
+.intro-copy {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0 0;
+}
+
+.intro-meta {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 5px;
+}
+
+.intro-meta span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.intro-meta b {
+    display: block;
+    color: var(--text);
+    font-size: 11px;
+    margin-top: 7px;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   Calculator | Side Column | Graph
+========================================================= */
+
+.workspace {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(220px, 0.85fr)
+        minmax(0, 1fr);
+    gap: 17px;
+    align-items: stretch;
+}
+
+/* ===================== GENERAL PANELS ===================== */
+
+.panel {
+    background:
+        linear-gradient(145deg, #24232a 0%, #15151b 58%, #101116 100%);
+    border: 1px solid #4b3035;
+    border-radius: var(--radius);
+    box-shadow:
+        0 24px 60px #0009,
+        inset 0 1px 0 #ffffff12;
+}
+
+/* ===================== CALCULATOR BODY ===================== */
+
+.calculator {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 100%;
+    position: relative;
+
+    background:
+        linear-gradient(145deg, #a91f2b 0%, #7d111c 42%, #4b0d16 100%);
+
+    border: 1px solid #e24b55;
     border-radius: 25px;
-    padding: 25px;
-    width: 280px;
-    box-shadow: 0 0 30px #b71c1caa;
+
+    padding: 22px 24px 16px;
+
+    box-shadow:
+        0 24px 0 #310811,
+        0 30px 55px #000a,
+        inset 0 2px 3px #ffffff42,
+        inset 0 -5px 12px #28050b;
+}
+
+.calculator::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #ffffff20;
+    border-radius: 19px;
+    pointer-events: none;
+}
+
+.calc-topline,
+.display-wrap,
+.memory-row,
+.keypad,
+.calc-bottom {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===================== MODE TABS ===================== */
+
+.calc-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mode-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid #e56a7255;
+    border-radius: 10px;
+    background: #360b12;
+    box-shadow: inset 0 3px 7px #0008;
+}
+
+.mode-tab {
+    border: 0;
+    background: transparent;
+    color: #d3a7aa;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 8px 13px;
+    border-radius: 7px;
+}
+
+.mode-tab.active {
+    background: linear-gradient(180deg, #f65a63, #b51f2b);
+    color: #fff;
+    box-shadow:
+        0 3px 0 #650d17,
+        inset 0 1px #ffffff55;
+}
+
+/* ===================== ANGLE SWITCH ===================== */
+
+.angle-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-direction: row-reverse;
+}
+
+.angle-switch span {
+    font-size: 8px;
+    color: #e6b6b9;
+    letter-spacing: 1.2px;
+    font-weight: 800;
+}
+
+.angle-switch button {
+    border: 1px solid #ff9298;
+    background: linear-gradient(180deg, #ff6b73, #a91622);
+    color: #fff;
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 9px;
+    font-weight: 800;
+    box-shadow:
+        0 3px 0 #4b0911,
+        inset 0 1px #ffffff55;
+}
+
+/* ===================== DISPLAY ===================== */
+
+.display-wrap {
+    background:
+        linear-gradient(145deg, #101a1a, #17221f 55%, #0a1110);
+    border: 1px solid #070b0a;
+    border-radius: 13px;
+    box-shadow:
+        inset 0 5px 13px #000c,
+        inset 0 0 0 2px #ffffff08,
+        0 2px 0 #ffffff25;
+    padding: 15px 18px 13px;
+    min-height: 142px;
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    user-select: none;
-  }
-  
-  .sidebar h2 {
-    margin-top: 0;
-    margin-bottom: 15px;
-    font-weight: 700;
-    color: #ff5252;
-    text-align: center;
-  }
-  
-  /* History */
-  .history {
-    max-height: 280px;
-    overflow-y: scroll;
-  }
-  
-  #historyList {
-    list-style: none;
-    padding-left: 0;
-    margin: 0 0 15px 0;
-    max-height: 200px;
-    overflow-y: auto;
-    border: 1px solid #7f0000;
-    border-radius: 10px;
-    background: #2a0000;
-  }
-  
-  #historyList li {
-    padding: 8px 12px;
-    border-bottom: 1px solid #7f0000;
-    font-size: 0.95rem;
-    color: #f44336;
-  }
-  
-  #historyList li:last-child {
-    border-bottom: none;
-  }
-  
-  #clearHistoryBtn {
-    width: 100%;
-    background: #b71c1c;
-    border: none;
-    border-radius: 12px;
-    padding: 10px;
-    font-weight: 700;
-    cursor: pointer;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.display-tools,
+.display-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #84978e;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.expression {
+    height: 23px;
+    text-align: right;
+    color: #9eafa2;
+    font: 12px "DM Mono", monospace;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-top: 8px;
+}
+
+.main-display {
+    font: clamp(30px, 4.2vw, 43px) "DM Mono", monospace;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    letter-spacing: -1.5px;
+    padding: 3px 0;
+    color: #f5fff4;
+    text-shadow: 0 0 18px #ff3b4540;
+}
+
+.copy-btn {
+    border: 0;
+    background: transparent;
+    color: #ff737a;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px;
+}
+
+/* ===================== MEMORY BUTTONS ===================== */
+
+.memory-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+    margin: 13px 0;
+}
+
+.memory-row button {
+    height: 30px;
+    background: linear-gradient(180deg, #34343b, #1d1d23);
+    border: 1px solid #5c3439;
+    border-radius: 7px;
+    color: #f1dfe0;
+    font-size: 9px;
+    font-weight: 800;
+    box-shadow:
+        0 3px 0 #09090d,
+        inset 0 1px #ffffff20;
+}
+
+.memory-row button:hover {
+    border-color: var(--accent);
     color: #fff;
-    transition: all 0.25s ease;
-  }
-  
-  #clearHistoryBtn:hover {
-    background: #ffeb3b;
-    color: #121212;
-  }
-  
-  /* Timer */
-  .timer {
+}
+
+.memory-row button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #09090d;
+}
+
+/* ===================== KEYPAD ===================== */
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.key {
+    min-width: 0;
+    height: 56px;
+    border: 1px solid #4d4d56;
+    border-radius: 10px;
+
+    background:
+        linear-gradient(180deg, #55545d 0%, #34343d 48%, #24242b 100%);
+
+    color: #fff;
+    font: 500 16px "DM Mono", monospace;
+
+    transition:
+        transform 0.12s,
+        border-color 0.12s,
+        background 0.12s;
+
+    box-shadow:
+        0 5px 0 #111116,
+        0 7px 10px #0006,
+        inset 0 1px 0 #ffffff55,
+        inset 0 -2px 2px #0005;
+
+    text-shadow: 0 1px 1px #0008;
+}
+
+.key:hover {
+    border-color: #ff858b;
+    background: linear-gradient(180deg, #68636b, #39353d);
+    transform: translateY(-1px);
+}
+
+.key:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 2px 0 #111116,
+        inset 0 2px 4px #0008;
+}
+
+.key.function {
+    font: 700 11px Manrope, sans-serif;
+    color: #ffb1b5;
+    background: linear-gradient(180deg, #45434d, #272630);
+    border-color: #66515a;
+}
+
+.key.utility {
+    font-size: 14px;
+    color: #ffe8e9;
+    background: linear-gradient(180deg, #5b4b50, #30252b);
+}
+
+.key.operator {
+    color: #fff;
+    font-size: 21px;
+    background: linear-gradient(180deg, #c8323d, #79121d);
+    border-color: #f36b73;
+    box-shadow:
+        0 5px 0 #3b080f,
+        0 7px 10px #0006,
+        inset 0 1px #ffffff55;
+}
+
+.key.danger {
+    color: #fff;
+    font: 800 10px Manrope, sans-serif;
+    background: linear-gradient(180deg, #ff737b, #a91420);
+    border-color: #ff9ba0;
+    box-shadow:
+        0 5px 0 #4a0810,
+        0 7px 10px #0006,
+        inset 0 1px #ffffff66;
+}
+
+.key.number {
+    font-size: 17px;
+}
+
+.key.zero {
+    grid-column: span 1;
+}
+
+.key.equals {
+    background: linear-gradient(180deg, #ff737b, #d51e2b);
+    color: #fff;
+    border-color: #ffadb1;
+    font-size: 23px;
+    font-weight: 800;
+    box-shadow:
+        0 5px 0 #650b15,
+        0 8px 18px #0007,
+        inset 0 1px #ffffff70;
+}
+
+.key.equals:hover {
+    background: linear-gradient(180deg, #ff9298, #e72d39);
+}
+
+/* Standard mode */
+
+.keypad.standard-mode {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.keypad.standard-mode .scientific-key {
+    display: none;
+}
+
+/* ===================== CALCULATOR FOOTER ===================== */
+
+.calc-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #f0b5b9;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+    padding-top: 14px;
+}
+
+.calc-bottom kbd,
+.tip-card kbd {
+    font: 800 8px Manrope, sans-serif;
+    border: 1px solid #ed8c92;
+    border-radius: 4px;
+    padding: 3px 4px;
+    color: #fff;
+}
+
+/* =========================================================
+   SIDE COLUMN
+========================================================= */
+
+.side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    height: 100%;
+}
+
+/* ===================== HISTORY ===================== */
+
+.history-panel,
+.tools-panel {
+    padding: 18px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.panel-heading h2 {
+    font-size: 19px;
+    letter-spacing: -0.7px;
+    margin: 0;
+}
+
+.panel-heading h2 span {
+    font: 10px "DM Mono", monospace;
+    color: var(--muted);
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.text-btn {
+    background: transparent;
+    border: 0;
+    color: #8493aa;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.text-btn:hover {
+    color: var(--red);
+}
+
+.history-list {
+    margin-top: 17px;
+    max-height: 218px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #34435b transparent;
+}
+
+.empty-state {
+    min-height: 148px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    gap: 6px;
+}
+
+.empty-state > span {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.empty-state b {
+    font-size: 11px;
+    color: #c1cde0;
+}
+
+.empty-state small {
+    font-size: 9px;
+}
+
+.history-item {
+    width: 100%;
+    text-align: left;
+    padding: 10px 11px;
+    border: 1px solid #26334a;
+    border-radius: 9px;
+    margin-bottom: 7px;
+    background: #171820;
+}
+
+.history-item:hover {
+    border-color: #ff646d;
+}
+
+.history-expression {
+    font: 10px "DM Mono", monospace;
+    color: #8493ad;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font: 13px "DM Mono", monospace;
+    color: var(--accent);
+}
+
+.history-result small {
+    font: 8px Manrope, sans-serif;
+    color: #66758f;
+}
+
+/* ===================== TOOLS / TIMER ===================== */
+
+.tool-icon {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.timer-display {
     text-align: center;
-  }
-  
-  #timerDisplay {
-    font-size: 2rem;
-    font-weight: 700;
-    background: #2a0000;
-    border-radius: 15px;
-    padding: 15px 0;
-    color: #ffeb3b;
-    margin-bottom: 15px;
-    user-select: none;
-  }
-  
-  .timer-buttons button {
-    background: #b71c1c;
-    border: none;
-    color: white;
-    font-weight: 700;
-    padding: 10px 18px;
-    margin: 0 10px;
+    font: 34px "DM Mono", monospace;
+    letter-spacing: -1px;
+    margin: 17px 0;
+    color: #eff4ff;
+}
+
+.timer-display span {
+    font-size: 17px;
+    color: var(--accent);
+}
+
+.timer-controls {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 7px;
+}
+
+.timer-controls button {
+    min-width: 0;
+    height: 33px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #17243a;
+    color: #a8b6ca;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.timer-controls .primary-small {
+    background: linear-gradient(180deg, #ff737b, #c51b28);
+    color: #fff;
+    border: 1px solid #ff9ca2;
+    box-shadow: 0 3px 0 #650b15;
+}
+
+.timer-controls button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.lap-list {
+    max-height: 78px;
+    overflow: auto;
+}
+
+.lap-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 3px;
+    border-bottom: 1px solid #26334a;
+    color: var(--muted);
+    font: 9px "DM Mono", monospace;
+}
+
+/* ===================== TIP CARD ===================== */
+
+.tip-card {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #ff3b452c;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #ff3b4518, #21191f);
+}
+
+.tip-icon {
+    font-size: 20px;
+    color: var(--accent);
+}
+
+.tip-card b {
+    font-size: 10px;
+}
+
+.tip-card p {
+    font-size: 9px;
+    line-height: 1.8;
+    color: #9aa9bf;
+    margin: 5px 0 0;
+}
+
+/* =========================================================
+   GRAPH PANEL
+========================================================= */
+
+.graph-panel {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 17px 15px;
+    align-self: stretch;
+}
+
+.graph-heading {
+    align-items: flex-start;
+}
+
+.graph-heading h2 {
+    font-size: 18px;
+}
+
+.section-subtitle {
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 7px 0 0;
+}
+
+.graph-tag {
+    border: 1px solid #ff3b4544;
+    border-radius: 6px;
+    padding: 7px 9px;
+    color: var(--accent2);
+    white-space: nowrap;
+}
+
+/* ===================== GRAPH INPUTS ===================== */
+
+.graph-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 15px 0 13px;
+}
+
+.graph-controls label {
+    min-width: 0;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.graph-controls label:first-child {
+    grid-column: span 2;
+}
+
+.graph-controls input {
+    width: 100%;
+    min-width: 0;
+    height: 37px;
+    background: #0b1526;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 0 10px;
+    color: var(--text);
+    font: 11px "DM Mono", monospace;
+    outline: none;
+}
+
+.graph-controls input:focus {
+    border-color: var(--accent);
+}
+
+.plot-btn {
+    grid-column: span 2;
+    width: 100%;
+    height: 37px;
+    background: linear-gradient(180deg, #ff737b, #c51b28);
+    border: 1px solid #ff9ca2;
+    border-radius: 7px;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 0 15px;
+    white-space: nowrap;
+    box-shadow: 0 3px 0 #650b15;
+}
+
+.plot-btn:hover {
+    filter: brightness(1.12);
+}
+
+/* ===================== GRAPH CANVAS ===================== */
+
+.graph-wrap {
+    width: 100%;
+    height: 190px;
+    min-height: 190px;
+    background: #0b1525;
+    border: 1px solid #263650;
     border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    min-width: 80px;
-  }
-  
-  .timer-buttons button:hover {
-    background: #ffeb3b;
-    color: #121212;
-  }
-  
-  .timer-buttons button:active {
-    transform: scale(0.95);
-  }
-  
-  /* Responsive */
-  @media (max-width: 800px) {
-    .container {
-      flex-direction: column;
-      align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.graph-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.graph-error {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: var(--red);
+    font-size: 10px;
+}
+
+.graph-legend {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 11px;
+    color: #71819a;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+    line-height: 1.6;
+}
+
+.graph-legend i {
+    display: inline-block;
+    width: 15px;
+    height: 2px;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+/* ===================== FOOTER ===================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 24px 2px 32px;
+    color: #64738d;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ===================== TOAST ===================== */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    padding: 10px 15px;
+    border: 1px solid #ff3b4566;
+    border-radius: 9px;
+    background: #26171d;
+    color: var(--text);
+    font-size: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   LIGHT THEME
+========================================================= */
+
+body.light {
+    --bg: #eef2f8;
+    --surface: #fff;
+    --surface2: #f6f8fc;
+    --surface3: #eaf0f8;
+    --line: #d7dfeb;
+    --text: #18243a;
+    --muted: #6d7b91;
+    --shadow: 0 20px 55px #243a5a18;
+
+    background:
+        radial-gradient(ellipse at 50% 12%, #f7d8da 0, transparent 38%),
+        #eef1f6;
+}
+
+body.light .panel {
+    background: linear-gradient(145deg, #fff, #f8faff);
+}
+
+body.light .calculator {
+    background: linear-gradient(145deg, #d83a45, #a71925 48%, #78111c);
+    border-color: #f36b73;
+    box-shadow:
+        0 18px 0 #590c14,
+        0 24px 45px #26304435,
+        inset 0 2px 3px #ffffff55;
+}
+
+body.light .display-wrap {
+    background: linear-gradient(145deg, #18221f, #25342c);
+}
+
+body.light .main-display {
+    color: #f5fff4;
+}
+
+body.light .key {
+    color: #fff;
+    background: linear-gradient(180deg, #5b5a63, #303039);
+}
+
+body.light .key.function {
+    background: linear-gradient(180deg, #55515b, #302b35);
+    color: #ffc0c4;
+}
+
+body.light .key.operator,
+body.light .key.danger,
+body.light .key.equals {
+    color: #fff;
+}
+
+body.light .memory-row button {
+    background: linear-gradient(180deg, #34343b, #1d1d23);
+    color: #fff;
+}
+
+body.light .mode-tabs {
+    background: #f4f7fb;
+}
+
+body.light .history-item {
+    background: #f2f6fc;
+}
+
+body.light .graph-wrap,
+body.light .graph-controls input {
+    background: #f2f6fc;
+}
+
+body.light .timer-display {
+    color: #18243a;
+}
+
+/* =========================================================
+   DESKTOP / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1150px) {
+    .app-shell {
+        width: min(calc(100% - 36px), 950px);
     }
-    .calculator, .sidebar {
-      width: 100%;
-      max-width: 400px;
+
+    .workspace {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+        gap: 15px;
+        align-items: stretch;
     }
-    .buttons {
-      grid-template-columns: repeat(4, 1fr);
+
+    .calculator {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        grid-column: 1;
+        grid-row: 1;
     }
-    button.equal {
-      grid-column: span 4;
+
+    .side-column {
+        grid-column: 2;
+        grid-row: 1;
     }
-  }
-  
+
+    .graph-panel {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        height: auto;
+        padding: 20px;
+    }
+
+    .graph-controls {
+        display: flex;
+        align-items: end;
+    }
+
+    .graph-controls label {
+        flex: 1;
+    }
+
+    .graph-controls label:first-child {
+        flex: 2.4;
+    }
+
+    .plot-btn {
+        width: auto;
+        flex: 1;
+    }
+
+    .graph-wrap {
+        height: 220px;
+        min-height: 220px;
+    }
+}
+
+/* =========================================================
+   SMALL TABLETS
+========================================================= */
+
+@media (max-width: 850px) {
+    .app-shell {
+        width: calc(100% - 32px);
+    }
+
+    .workspace {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .calculator {
+        padding: 18px 15px 15px;
+    }
+
+    .key {
+        height: 52px;
+    }
+
+    .side-column {
+        gap: 12px;
+    }
+
+    .history-panel,
+    .tools-panel {
+        padding: 15px;
+    }
+
+    .panel-heading h2 {
+        font-size: 17px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 680px) {
+    .app-shell {
+        width: calc(100% - 24px);
+    }
+
+    .topbar {
+        height: 68px;
+    }
+
+    .status-pill {
+        font-size: 7px;
+    }
+
+    .top-actions {
+        gap: 10px;
+    }
+
+    .intro {
+        padding: 35px 0 23px;
+        display: block;
+    }
+
+    .intro h1 {
+        font-size: 35px;
+    }
+
+    .intro-copy {
+        font-size: 11px;
+        max-width: 330px;
+        line-height: 1.7;
+    }
+
+    .intro-meta {
+        margin-top: 20px;
+        gap: 26px;
+    }
+
+    .workspace {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .calculator {
+        order: 1;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+        padding: 16px 13px 13px;
+        border-radius: 20px;
+        box-shadow:
+            0 15px 0 #310811,
+            0 20px 35px #0009,
+            inset 0 2px 3px #ffffff42;
+    }
+
+    .calc-topline {
+        margin-bottom: 13px;
+    }
+
+    .display-wrap {
+        min-height: 126px;
+        padding: 12px;
+    }
+
+    .main-display {
+        font-size: 35px;
+    }
+
+    .keypad {
+        gap: 6px;
+    }
+
+    .key {
+        height: 52px;
+        border-radius: 9px;
+    }
+
+    .memory-row {
+        gap: 5px;
+        margin: 10px 0;
+    }
+
+    .memory-row button {
+        height: 29px;
+        font-size: 8px;
+    }
+
+    .calc-bottom {
+        font-size: 7px;
+    }
+
+    /* Side widgets */
+
+    .side-column {
+        order: 2;
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .history-panel,
+    .tools-panel {
+        padding: 13px;
+    }
+
+    .history-panel {
+        grid-row: span 2;
+    }
+
+    .panel-heading h2 {
+        font-size: 16px;
+    }
+
+    .history-list {
+        max-height: 230px;
+    }
+
+    .timer-display {
+        font-size: 25px;
+        margin: 22px 0;
+    }
+
+    .timer-display span {
+        font-size: 13px;
+    }
+
+    .timer-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .timer-controls button:last-child {
+        grid-column: span 2;
+    }
+
+    .tip-card {
+        grid-column: 2;
+        padding: 11px;
+        gap: 7px;
+    }
+
+    .tip-card p {
+        font-size: 8px;
+    }
+
+    /* Graph */
+
+    .graph-panel {
+        order: 3;
+        width: 100%;
+        height: auto;
+        padding: 17px 13px;
+        margin-top: 0;
+    }
+
+    .graph-heading h2 {
+        font-size: 18px;
+    }
+
+    .graph-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .graph-controls label:first-child {
+        grid-column: span 2;
+    }
+
+    .plot-btn {
+        grid-column: span 2;
+        width: 100%;
+    }
+
+    .graph-wrap {
+        height: 210px;
+        min-height: 210px;
+    }
+
+    footer {
+        font-size: 7px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    footer span:nth-child(2) {
+        display: none;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+    .app-shell {
+        width: calc(100% - 18px);
+    }
+
+    .intro h1 {
+        font-size: 30px;
+    }
+
+    .calculator {
+        padding: 14px 10px 12px;
+    }
+
+    .key {
+        height: 47px;
+        font-size: 14px;
+    }
+
+    .key.function {
+        font-size: 9px;
+    }
+
+    .mode-tab {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .side-column {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .history-panel {
+        grid-row: auto;
+    }
+
+    .tip-card {
+        grid-column: auto;
+    }
+
+    .history-list {
+        max-height: 160px;
+    }
+
+    .graph-wrap {
+        height: 190px;
+        min-height: 190px;
+    }
+
+    .calc-bottom span:last-child {
+        display: none;
+    }
+}
+
+/* =========================================================
+   EXTRA SMALL SCREENS
+========================================================= */
+
+@media (max-width: 320px) {
+    .main-display {
+        font-size: 29px;
+    }
+
+    .key {
+        height: 43px;
+        font-size: 12px;
+    }
+
+    .memory-row {
+        gap: 3px;
+    }
+
+    .memory-row button {
+        font-size: 7px;
+    }
+
+    .graph-tag {
+        font-size: 7px;
+        padding: 5px 6px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #ff858b;
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #ff3b4555;
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
